@@ -146,6 +146,8 @@ def verify_parity(mlmodel, onnx_path: Path) -> None:
     import onnxruntime as ort
     from PIL import Image
 
+import utils.transport
+import utils.session
     print("\nVerifying ONNX <-> Core ML numerical parity on random input...")
     rng = np.random.default_rng(0)
     pixels = rng.integers(0, 256, size=(112, 112, 3), dtype=np.uint8)
